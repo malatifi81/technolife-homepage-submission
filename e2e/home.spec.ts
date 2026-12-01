@@ -280,10 +280,17 @@ test('links: only safe schemes, external links are safe, aria ids valid', async 
   for (const h of body) expect(h === '#main' || h === './').toBe(true);
   for (const h of hrefs)
     expect(h === '#main' || h === './' || /^(https:\/\/example\.com|tel:|mailto:)/.test(h)).toBe(true);
+
   const unsafe = await page.$$eval(
     'a[target=_blank]',
-    (as) => as.filter((a) => !/noopener/.test(a.rel) || !/noreferrer/.test(a.rel)).length,
+    (anchors) =>
+      anchors.filter((anchor) => {
+        const rel = anchor.getAttribute('rel') ?? '';
+
+        return !/\bnoopener\b/i.test(rel) || !/\bnoreferrer\b/i.test(rel);
+      }).length,
   );
+
   expect(unsafe).toBe(0);
   const ok = await page.$$eval('[aria-labelledby]', (els) =>
     els.every((e) => {
