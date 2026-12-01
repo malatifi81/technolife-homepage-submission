@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor U as کاربر
+  participant C as ProductCard
+  participant X as CartContext
+  participant R as cartReducer
+  participant S as localStorage
+  participant H as Header (status)
+  U->>C: کلیک «افزودن به سبد»
+  C->>X: add(id)
+  X->>X: بررسی maxQtyFor(id)
+  alt موجودی کافی
+    X->>R: dispatch(ADD)
+    R-->>X: state جدید (سقف min(موجودی، ۱۰))
+    X->>S: ذخیره [{id, qty}]
+    X-->>H: lastAdded {name, qty}
+    H-->>U: اعلان صفحه‌خوان «… تعداد: N»
+  else ناموجود/سقف
+    X-->>C: بدون تغییر
+  end

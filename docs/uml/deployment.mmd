@@ -1,0 +1,13 @@
+flowchart LR
+  DEV["💻 دستگاه توسعه‌دهنده<br/>Node 22، Git"]
+  subgraph REPO["مخزن (GitHub / GitLab) — پس از ایجاد"]
+    CI["CI: format، lint، typecheck،<br/>unit، build، e2e، audit"]
+    ART["Artifact: ZIP"]
+  end
+  subgraph RUN["اجرا"]
+    SRV["Next.js server<br/>(getServerSideProps، هدرهای امنیتی)"]
+    BRW["🌐 مرورگر کاربر<br/>(hydrate، localStorage)"]
+  end
+  DEV -- git push --> CI --> ART
+  DEV -- npm run dev/start --> SRV
+  SRV -- HTML + JS + فونت --> BRW

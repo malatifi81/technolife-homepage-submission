@@ -1,0 +1,28 @@
+name: Security
+on:
+  push: { branches: [main] }
+  pull_request: { branches: [main] }
+  schedule: [{ cron: '0 5 * * 1' }]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - name: Require lockfile
+        run: test -f package-lock.json || { echo "::error::package-lock.json is missing"; exit 1; }
+      - run: npm ci
+      - name: npm audit (production, high+)
+        run: npm audit --omit=dev --audit-level=high
+  secrets:
+    runs-on: ubuntu-latest
+    container: { image: 'zricethezav/gitleaks:v8.21.2', options: '--entrypoint=' }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: gitleaks detect --source . --redact --no-banner

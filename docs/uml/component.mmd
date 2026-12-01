@@ -1,0 +1,34 @@
+flowchart TB
+  subgraph Pages["pages (Next.js Pages Router)"]
+    APP["_app.tsx"]
+    IDX["index.tsx + getServerSideProps"]
+  end
+  subgraph UI["components"]
+    HDR["Header (جستجو، سبد، ناوبری)"]
+    DRW["Drawer (تله‌ی focus)"]
+    MOD["Modules / ModuleRenderer"]
+    HERO["Hero"]
+    PRD["Product (Card, Rail, Timer)"]
+    FTR["Footer"]
+    HLP["Help"]
+  end
+  subgraph State["contexts"]
+    CLK["ClockContext"]
+    CRT["CartContext + cartReducer"]
+    WSH["WishlistContext"]
+    PER["usePersistence"]
+  end
+  subgraph Logic["utils (توابع خالص)"]
+    FMT["format / search / promo / clock / glyph / roving / announce"]
+  end
+  DATA[("data/catalog.ts (نمونه ساختگی)")]
+  APP --> CLK --> CRT --> WSH
+  IDX --> HDR & MOD & FTR & HLP
+  MOD --> HERO & PRD
+  HDR --> DRW
+  HLP --> DRW
+  CRT --> PER
+  WSH --> PER
+  HDR & PRD & MOD --> FMT
+  MOD & HDR & FTR --> DATA
+  PER --> LS[("localStorage")]

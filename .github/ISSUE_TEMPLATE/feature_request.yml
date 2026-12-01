@@ -1,0 +1,11 @@
+name: درخواست ویژگی
+description: پیشنهاد قابلیت جدید
+labels: ['type: feature', 'status: todo']
+body:
+  - type: textarea
+    id: problem
+    attributes: { label: مسئله و انگیزه }
+    validations: { required: true }
+  - type: textarea
+    id: proposal
+    attributes: { label: راه‌حل پیشنهادی }

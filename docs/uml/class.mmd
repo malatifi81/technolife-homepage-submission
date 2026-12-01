@@ -1,0 +1,42 @@
+classDiagram
+  direction LR
+  class Product {
+    +string id
+    +string code
+    +string name
+    +number price
+    +number salePrice
+    +number stock
+    +number deadline
+    +number rollingHours
+    +boolean permanent
+  }
+  class LandingModule {
+    +string id
+    +number order
+    +string source
+    +ModuleKind kind
+    +string variant
+    +string[] productIds
+  }
+  class Banner {
+    +string id
+    +string title
+    +string href
+    +number hue
+  }
+  class CartLine {
+    +string id
+    +number qty
+  }
+  class FooterGroup { +string title }
+  class FooterLink {
+    +string name
+    +string href
+  }
+  class ContactGroup { +string title }
+  LandingModule "1" o-- "*" Banner
+  LandingModule "1" o-- "*" Product : productIds
+  CartLine "*" --> "1" Product : id
+  FooterGroup "1" o-- "*" FooterLink
+  ContactGroup "1" o-- "*" FooterLink

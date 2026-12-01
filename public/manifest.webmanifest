@@ -1,0 +1,10 @@
+{
+  "name": "Technolife Homepage (پروژه آموزشی)",
+  "short_name": "Technolife Homepage",
+  "lang": "fa",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f9fc",
+  "theme_color": "#223266"
+}

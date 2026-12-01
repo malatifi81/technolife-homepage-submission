@@ -1,0 +1,10 @@
+# تصمیم‌های معماری (ADR)
+
+- [0001 — Next.js Pages Router با TypeScript](0001-nextjs-pages-router.md)
+- [0002 — وضعیت سبد: Context + useReducer و ذخیره‌ی فقط {id, qty}](0002-state-and-persistence.md)
+- [0003 — ساعت واقعی و زمان سرور از getServerSideProps](0003-real-clock-and-ssr-time.md)
+- [0004 — دادهٔ نمونهٔ ساختگی به‌جای snapshot تجاری](0004-synthetic-sample-data.md)
+- [0005 — بدون تصویر خارجی؛ آیکن SVG و گرادیان با کنتراست محاسبه‌شده](0005-no-external-images.md)
+- [0006 — الگوهای دسترس‌پذیری](0006-accessibility-patterns.md)
+- [0007 — راستی‌آزمایی آفلاین](0007-offline-verification.md)
+- [0008 — گیت‌های CI سخت‌گیر](0008-strict-ci-gates.md)

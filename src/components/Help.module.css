@@ -1,0 +1,40 @@
+.fab {
+  position: fixed;
+  inset-block-end: 20px;
+  inset-inline-end: 20px;
+  z-index: 45;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: #fff;
+  font-size: 26px;
+  font-weight: 700;
+  box-shadow: var(--shadow);
+}
+
+.p {
+  margin: 0 0 16px;
+  color: var(--text-2);
+}
+
+.h {
+  margin: 0 0 8px;
+  font-size: var(--fs-md);
+}
+
+.dl {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.dl dt {
+  font-weight: 700;
+}
+
+.dl dd {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--fs-sm);
+}

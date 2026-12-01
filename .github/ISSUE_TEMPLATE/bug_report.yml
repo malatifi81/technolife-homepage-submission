@@ -1,0 +1,15 @@
+name: گزارش باگ
+description: گزارش خطا
+labels: ['type: bug', 'status: todo']
+body:
+  - type: textarea
+    id: what
+    attributes: { label: چه اتفاقی افتاد؟ }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: مراحل بازتولید }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: مرورگر/اندازه صفحه }

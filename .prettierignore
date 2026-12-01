@@ -1,0 +1,11 @@
+.next
+node_modules
+coverage
+playwright-report
+test-results
+package-lock.json
+public/fonts
+reports
+tools
+.offline-site
+src/data/catalog.ts

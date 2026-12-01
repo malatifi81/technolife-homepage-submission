@@ -1,0 +1,11 @@
+stateDiagram-v2
+  direction LR
+  [*] --> NotHydrated
+  NotHydrated: ذخیره‌سازی هنوز خوانده نشده (hydrated = false)
+  Hydrated: آماده (hydrated = true)
+  NotHydrated --> Hydrated: HYDRATE (خواندن و اعتبارسنجی)
+  Hydrated --> Hydrated: ADD / INC / DEC / REMOVE / CLEAR
+  note right of NotHydrated
+    تا قبل از HYDRATE چیزی در localStorage نوشته نمی‌شود
+    (ایمن در StrictMode)
+  end note

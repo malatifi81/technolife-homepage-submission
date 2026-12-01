@@ -1,0 +1,60 @@
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+    - if: $CI_COMMIT_TAG
+
+stages: [validate, test, security, build, package]
+
+default:
+  image: node:22-bookworm
+  cache:
+    key: { files: [package-lock.json] }
+    paths: [.npm/]
+  before_script:
+    - npm config set cache .npm --global
+    - test -f package-lock.json || { echo "package-lock.json is missing; run npm install once and commit it"; exit 1; }
+    - npm ci
+
+format-lint-types:
+  stage: validate
+  script: [npm run format:check, npm run lint, npm run typecheck]
+
+unit-component-coverage:
+  stage: test
+  script: [npm run test:coverage]
+  coverage: '/All files[^|]*\|[^|]*\s+([\d\.]+)/'
+  artifacts: { when: always, paths: [coverage/], expire_in: 1 week }
+
+e2e:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.63.0-noble
+  script: [npm run test:e2e -- --project=desktop --project=tablet --project=mobile]
+  artifacts: { when: always, paths: [playwright-report/, test-results/], expire_in: 1 week }
+
+dependency-audit:
+  stage: security
+  script: [npm audit --omit=dev --audit-level=high]
+  allow_failure: false
+
+secret-scan:
+  stage: security
+  image: { name: zricethezav/gitleaks:v8.21.2, entrypoint: [''] }
+  before_script: []
+  script: [gitleaks detect --source . --redact --no-banner]
+
+build:
+  stage: build
+  script: [npm run build]
+  artifacts: { paths: [.next/], expire_in: 1 week }
+
+package-source:
+  stage: package
+  before_script: []
+  script: [git archive --format=zip --prefix=technolife-homepage/ -o technolife-homepage.zip HEAD]
+  artifacts: { paths: [technolife-homepage.zip], expire_in: 1 month }
+  rules:
+    - if: $CI_COMMIT_TAG
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
